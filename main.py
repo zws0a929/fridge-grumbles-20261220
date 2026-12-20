@@ -128,6 +128,11 @@ def validate_entry_line(line):
     if "\n" in line or "\r" in line:
         problems.append("entry line must be a single line, no newlines")
 
+    # Control characters would survive the length check but
+    # garble the judge's copy of the line, so refuse them too.
+    if any(ord(char) < 32 or ord(char) == 127 for char in line):
+        problems.append("entry line must not contain control characters")
+
     if len(line) < MIN_LENGTH:
         problems.append(
             "entry line is %d characters, below the minimum of %d"
